@@ -6,9 +6,9 @@ describe("Contact requests", () => {
     expect(new URL(WHATSAPP_URL).pathname).toBe("/919667043123");
   });
   it("rejects invalid contact emails", () => {
-    expect(contactSchema.safeParse({ name: "Customer", email: "invalid", service: "", message: "" }).success).toBe(false);
+    expect(contactSchema.safeParse({ name: "Customer", email: "invalid", phone: "+91 96670 43123", company: "Acme", message: "" }).success).toBe(false);
   });
   it("accepts a valid enquiry", () => {
-    expect(contactSchema.safeParse({ name: "Customer", email: "customer@example.com", service: "Appointment setting", message: "Please get in touch." }).success).toBe(true);
+    expect(contactSchema.safeParse({ name: "Customer", email: "customer@example.com", phone: "+91 96670 43123", company: "Acme Pvt Ltd", message: "Please get in touch." }).success).toBe(true);
   });
 });

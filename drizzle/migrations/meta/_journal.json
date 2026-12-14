@@ -8,6 +8,13 @@
       "when": 1797258551587,
       "tag": "0000_create_contact_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797259824963,
+      "tag": "0001_add_contact_phone_company",
+      "breakpoints": true
     }
   ]
 }

@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [["Services", "#services"], ["How it works", "#process"], ["About", "#about"], ["Our clients", "#clients"], ["FAQ", "#faq"]] as const;
+const NAV = [["Services", "#services"], ["How it works", "#process"], ["About", "#about"], ["FAQ", "#faq"]] as const;
 
 const WHY = [
   { icon: Users, t: "Qualified Decision-Makers", d: "We connect your business with the people who actually have the authority to make buying decisions." },
@@ -172,7 +172,7 @@ function Hero() {
         </p>
         <div className="rise mt-9 flex flex-wrap gap-3" style={{ "--d": "1100ms" } as CSSProperties}>
           <CtaButton href="#contact" variant="light">Start now</CtaButton>
-          <CtaButton href="#clients" variant="ghost">See who we've worked with</CtaButton>
+          <CtaButton href="#contact" variant="ghost">See who we've worked with</CtaButton>
         </div>
         <div className="rise mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-ink-foreground/15 pt-6 font-mono text-xs uppercase tracking-widest text-ink-foreground/60" style={{ "--d": "1250ms" } as CSSProperties}>
           <span>Pay on results</span><span>Approved scripts</span><span>Daily reports</span>
@@ -207,7 +207,7 @@ function Why() {
           ))}
           <Reveal delay={400} className="flex flex-col justify-between bg-accent p-8">
             <span className="font-mono text-xs uppercase tracking-widest">Proof, not promises</span>
-            <a href="#clients" className="group mt-10 flex items-center justify-between font-serif text-3xl">See who we've worked with <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:rotate-45" /></a>
+            <a href="#contact" className="group mt-10 flex items-center justify-between font-serif text-3xl">See who we've worked with <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:rotate-45" /></a>
           </Reveal>
         </div>
       </div>
@@ -369,7 +369,8 @@ function Contact() {
           submission.mutate({ data: {
             name: String(values.get("name") ?? ""),
             email: String(values.get("email") ?? ""),
-            service: String(values.get("service") ?? ""),
+            phone: String(values.get("phone") ?? ""),
+            company: String(values.get("company") ?? ""),
             message: String(values.get("message") ?? ""),
             trap: String(values.get("website") ?? ""),
           } });
@@ -380,51 +381,13 @@ function Contact() {
             <label className="hidden" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
             <label className="block text-sm">Name<input name="name" maxLength={120} required className={`${field} mt-2`} placeholder="Your name" /></label>
             <label className="block text-sm">Email<input name="email" maxLength={254} required type="email" className={`${field} mt-2`} placeholder="you@company.com" /></label>
-            <label className="block text-sm">What do you need help with?
-              <select name="service" className={`${field} mt-2`} defaultValue="">
-                <option value="" disabled>Select an option</option>
-                {["B2B leads (I have a contact list)", "B2B leads (build my contact list)", "D2C lead generation", "Appointment setting", "Follow-up & sales support", "Not sure yet"].map((o) => <option key={o} className="text-foreground">{o}</option>)}
-              </select>
-            </label>
+            <label className="block text-sm">Phone number<input name="phone" type="tel" inputMode="tel" maxLength={20} minLength={7} pattern="[+0-9 ()\-]+" required autoComplete="tel" className={`${field} mt-2`} placeholder="+91 98765 43210" /></label>
+            <label className="block text-sm">Company name<input name="company" maxLength={160} required autoComplete="organization" className={`${field} mt-2`} placeholder="Your company" /></label>
             <label className="block text-sm">Message<textarea name="message" maxLength={5000} rows={4} className={`${field} mt-2`} placeholder="Tell us about your business" /></label>
             {(submission.isError || submission.data?.ok === false) && <p role="alert" className="text-sm text-ink-foreground">Your message could not be saved. Please try again or chat with us on WhatsApp.</p>}
             <button disabled={submission.isPending} type="submit" className="group flex w-full items-center justify-center gap-2 rounded-md bg-highlight py-3.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">{submission.isPending ? "Sending…" : "Send message"} <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" /></button>
           </>)}
         </form>
-      </div>
-    </section>
-  );
-}
-
-function Clients() {
-  const logos = ["Company 1", "Company 2", "Company 3", "Company 4", "Company 5", "Company 6"];
-  return (
-    <section id="clients" className="scroll-mt-20 pb-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <SectionHead center eyebrow="Our clients" title="Companies we've" italic="worked with." sub="Businesses that trust White Koller with their growth." />
-      </div>
-      <div className="relative mt-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_15%,black_85%,transparent)]">
-        <div className="marquee flex w-max gap-4">
-          {[...logos, ...logos].map((l, i) => (
-            <div key={i} className="grid h-24 w-56 place-items-center rounded-xl border border-border bg-card font-serif text-2xl text-muted-foreground">{l}</div>
-          ))}
-        </div>
-      </div>
-      <div className="mx-auto mt-24 max-w-7xl px-6">
-        <Reveal><h3 className="font-serif text-4xl sm:text-5xl">Hear it from <em className="text-muted-foreground">our clients.</em></h3></Reveal>
-        <Reveal delay={100}><p className="mt-3 text-muted-foreground">Short video testimonials from the people we work with.</p></Reveal>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <Reveal key={i} delay={i * 120} className="group">
-              <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-2xl bg-ink">
-                <div className="absolute inset-0 bg-linear-to-br from-ink-foreground/10 to-transparent transition-transform duration-700 group-hover:scale-110" />
-                <span className="relative grid h-16 w-16 place-items-center rounded-full bg-ink-foreground text-ink transition-transform duration-500 group-hover:scale-110"><Play className="ml-1 h-6 w-6" /></span>
-              </div>
-              <p className="mt-4 font-medium">Client name</p>
-              <p className="text-sm text-muted-foreground">Company, role</p>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -458,7 +421,6 @@ function Index() {
       <About />
       <Faq />
       <Contact />
-      <Clients />
       <Footer />
       <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp — quick call" className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-ink/10 bg-highlight px-5 py-4 text-ink shadow-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
         <MessageSquare aria-hidden="true" className="h-6 w-6 shrink-0" />

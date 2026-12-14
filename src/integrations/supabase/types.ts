@@ -16,31 +16,37 @@ export type Database = {
     Tables: {
       contact_submissions: {
         Row: {
+          company: string
           created_at: string
           email: string
           id: string
           message: string
           name: string
           notification_status: string
+          phone: string
           service: string
         }
         ComputedFields: never
         Insert: {
+          company?: string
           created_at?: string
           email: string
           id?: string
           message?: string
           name: string
           notification_status?: string
+          phone?: string
           service?: string
         }
         Update: {
+          company?: string
           created_at?: string
           email?: string
           id?: string
           message?: string
           name?: string
           notification_status?: string
+          phone?: string
           service?: string
         }
         Relationships: []

@@ -3,7 +3,8 @@ import { z } from "zod";
 export const contactSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.email().max(254),
-  service: z.string().trim().max(200),
+  phone: z.string().trim().min(7).max(20).regex(/^[+\d\s()-]+$/),
+  company: z.string().trim().min(1).max(160),
   message: z.string().trim().max(5000),
   trap: z.string().max(200).default(""),
 });

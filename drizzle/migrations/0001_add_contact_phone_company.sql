@@ -1,0 +1,2 @@
+ALTER TABLE public.contact_submissions ADD COLUMN IF NOT EXISTS phone text NOT NULL DEFAULT '', ADD COLUMN IF NOT EXISTS company text NOT NULL DEFAULT '';
+ALTER TABLE public.contact_submissions ALTER COLUMN service SET DEFAULT '';

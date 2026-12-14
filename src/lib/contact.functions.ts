@@ -9,7 +9,8 @@ export const submitContact = createServerFn({ method: "POST" })
     const { error } = await supabaseAdmin.from("contact_submissions").insert({
       name: data.name,
       email: data.email,
-      service: data.service,
+      phone: data.phone,
+      company: data.company,
       message: data.message,
     });
     if (error) {
