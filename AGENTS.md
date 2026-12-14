@@ -31,3 +31,5 @@ use the editor.
 
 - Landing page is one route (src/routes/index.tsx) with hash-anchor sections, mirroring the client's original single-page site.
 - Scroll animations use the Reveal component (src/components/site/Reveal.tsx) + CSS keyframes in styles.css, no animation library; all respect prefers-reduced-motion.
+- Contact submissions use a validated public server function and a server-only Cloud client; no visitor read policies, to keep enquiries private.
+- Contact email delivery must use a verified sending domain and fixed business recipients; keep saved enquiries when sending is unavailable.

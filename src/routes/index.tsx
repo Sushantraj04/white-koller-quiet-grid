@@ -2,6 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Plus, Users, MessageSquare, CalendarCheck, Repeat, Target, Menu, X, Mail, Clock, Play } from "lucide-react";
 import { Reveal, useInView } from "@/components/site/Reveal";
+import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { submitContact } from "@/lib/contact.functions";
+import { WHATSAPP_URL } from "@/lib/contact";
 
 const HERO = "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920";
 const ABOUT = "https://images.pexels.com/photos/4144923/pexels-photo-4144923.jpeg?auto=compress&cs=tinysrgb&w=1200";
@@ -335,6 +339,11 @@ function Faq() {
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const saveContact = useServerFn(submitContact);
+  const submission = useMutation({
+    mutationFn: saveContact,
+    onSuccess: (result) => { if (result.ok) setSent(true); },
+  });
   const field = "w-full rounded-md border border-ink-foreground/15 bg-ink-foreground/5 px-4 py-3 text-sm text-ink-foreground placeholder:text-ink-foreground/40 outline-hidden transition-colors focus:border-highlight";
   return (
     <section id="contact" className="scroll-mt-20 px-4 pb-28 sm:px-6">
@@ -347,25 +356,39 @@ function Contact() {
             <Reveal delay={100}><h2 className="mt-5 font-serif text-5xl leading-none sm:text-7xl">Ready to <em className="text-highlight">grow?</em></h2></Reveal>
             <Reveal delay={200}><p className="mt-5 max-w-md text-ink-foreground/70">Tell us about your business and we will reply within one working day with next steps.</p></Reveal>
             <Reveal delay={300} className="mt-8 space-y-2 text-sm text-ink-foreground/80">
-              <p className="flex items-center gap-2"><Mail className="h-4 w-4 text-highlight" /> hello@yourdomain.com</p>
+              <a href="mailto:tarakhant@whitekoller.online" className="flex items-center gap-2"><Mail className="h-4 w-4 text-highlight" /> tarakhant@whitekoller.online</a>
+              <a href="mailto:shane@whitekoller.online" className="flex items-center gap-2"><Mail className="h-4 w-4 text-highlight" /> shane@whitekoller.online</a>
               <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-highlight" /> Mon–Fri, 9am–6pm</p>
             </Reveal>
           </div>
         </div>
-        <form className="space-y-4 p-8 sm:p-12" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+        <form className="space-y-4 p-8 sm:p-12" onSubmit={(e) => {
+          e.preventDefault();
+          if (submission.isPending) return;
+          const values = new FormData(e.currentTarget);
+          submission.mutate({ data: {
+            name: String(values.get("name") ?? ""),
+            email: String(values.get("email") ?? ""),
+            service: String(values.get("service") ?? ""),
+            message: String(values.get("message") ?? ""),
+            trap: String(values.get("website") ?? ""),
+          } });
+        }}>
           {sent ? (
             <div className="rise flex h-full flex-col justify-center"><p className="font-serif text-4xl">Thank you.</p><p className="mt-3 text-ink-foreground/70">We'll be in touch within one working day.</p></div>
           ) : (<>
-            <label className="block text-sm">Name<input required className={`${field} mt-2`} placeholder="Your name" /></label>
-            <label className="block text-sm">Email<input required type="email" className={`${field} mt-2`} placeholder="you@company.com" /></label>
+            <label className="hidden" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+            <label className="block text-sm">Name<input name="name" maxLength={120} required className={`${field} mt-2`} placeholder="Your name" /></label>
+            <label className="block text-sm">Email<input name="email" maxLength={254} required type="email" className={`${field} mt-2`} placeholder="you@company.com" /></label>
             <label className="block text-sm">What do you need help with?
-              <select className={`${field} mt-2`} defaultValue="">
+              <select name="service" className={`${field} mt-2`} defaultValue="">
                 <option value="" disabled>Select an option</option>
                 {["B2B leads (I have a contact list)", "B2B leads (build my contact list)", "D2C lead generation", "Appointment setting", "Follow-up & sales support", "Not sure yet"].map((o) => <option key={o} className="text-foreground">{o}</option>)}
               </select>
             </label>
-            <label className="block text-sm">Message<textarea rows={4} className={`${field} mt-2`} placeholder="Tell us about your business" /></label>
-            <button type="submit" className="group flex w-full items-center justify-center gap-2 rounded-md bg-highlight py-3.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5">Send message <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" /></button>
+            <label className="block text-sm">Message<textarea name="message" maxLength={5000} rows={4} className={`${field} mt-2`} placeholder="Tell us about your business" /></label>
+            {(submission.isError || submission.data?.ok === false) && <p role="alert" className="text-sm text-ink-foreground">Your message could not be saved. Please try again or chat with us on WhatsApp.</p>}
+            <button disabled={submission.isPending} type="submit" className="group flex w-full items-center justify-center gap-2 rounded-md bg-highlight py-3.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60">{submission.isPending ? "Sending…" : "Send message"} <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" /></button>
           </>)}
         </form>
       </div>
@@ -437,6 +460,10 @@ function Index() {
       <Contact />
       <Clients />
       <Footer />
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp — quick call" className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-ink/10 bg-highlight px-5 py-4 text-ink shadow-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
+        <MessageSquare aria-hidden="true" className="h-6 w-6 shrink-0" />
+        <span className="text-left"><span className="block text-sm font-semibold">Let's talk</span><span className="block text-xs">WhatsApp · Quick call</span></span>
+      </a>
     </main>
   );
 }

@@ -1,0 +1,20 @@
+import { createServerFn } from "@tanstack/react-start";
+import { contactSchema } from "./contact";
+
+export const submitContact = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => contactSchema.parse(data))
+  .handler(async ({ data }) => {
+    if (data.trap) return { ok: true };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("contact_submissions").insert({
+      name: data.name,
+      email: data.email,
+      service: data.service,
+      message: data.message,
+    });
+    if (error) {
+      console.error("Contact message could not be saved:", error.code);
+      return { ok: false };
+    }
+    return { ok: true };
+  });
