@@ -1,11 +1,15 @@
-# White Koller Quiet Grid
+# White Koller
 
-https://webflow.com/templates/html/walleta-website-template
-ye website ke andar ek dursi website ka template ha jo muje pasand aya ha tum isi ki taraha mere is website ka fronted disgn karo aur animation bhi tum ek fronted disgner ho but mere content aur services ke hisab se is website me animation dalna jo isme ha ab jisse tumhe disgn karna ha uska htmlfile mene tumhe bhej diya ha checkkaro aurdisgn karo
-
-This project was built with [Lovable](https://lovable.dev).
+White Koller — a single-page service website with a dark photo hero, serif headings, scroll animations, a contact form that saves enquiries privately, and a floating WhatsApp quick-call button.
 
 **Live app**: https://white-koller-quiet-grid.lovable.app
+
+## What's inside
+
+- One landing page (`src/routes/index.tsx`) with hash-anchor sections
+- Scroll reveal animations (`src/components/site/Reveal.tsx`) that respect `prefers-reduced-motion`
+- Contact form submissions saved privately to the backend (`src/lib/contact.ts`, `src/lib/contact.functions.ts`)
+- Floating WhatsApp quick-call link to +91 96670 43123
 
 ## Build with Lovable
 
