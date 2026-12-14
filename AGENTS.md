@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Landing page is one route (src/routes/index.tsx) with hash-anchor sections, mirroring the client's original single-page site.
+- Scroll animations use the Reveal component (src/components/site/Reveal.tsx) + CSS keyframes in styles.css, no animation library; all respect prefers-reduced-motion.
