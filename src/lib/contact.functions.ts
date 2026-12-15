@@ -5,8 +5,8 @@ export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => contactSchema.parse(data))
   .handler(async ({ data }) => {
     if (data.trap) return { ok: true };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("contact_submissions").insert({
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { error } = await supabase.from("contact_submissions").insert({
       name: data.name,
       email: data.email,
       phone: data.phone,
