@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties } from "react";
-import { ArrowUpRight, Plus, Users, MessageSquare, CalendarCheck, Repeat, Target, Menu, X, Mail, Clock, Play } from "lucide-react";
+import { ArrowUpRight, Plus, Users, MessageSquare, CalendarCheck, Repeat, Target, Menu, X, Mail, Clock } from "lucide-react";
 import { Reveal, useInView } from "@/components/site/Reveal";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
@@ -172,7 +172,7 @@ function Hero() {
         </p>
         <div className="rise mt-9 flex flex-wrap gap-3" style={{ "--d": "1100ms" } as CSSProperties}>
           <CtaButton href="#contact" variant="light">Start now</CtaButton>
-          <CtaButton href="#contact" variant="ghost">See who we've worked with</CtaButton>
+          <CtaButton href="#contact" variant="ghost">Let's talk about your business</CtaButton>
         </div>
         <div className="rise mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-ink-foreground/15 pt-6 font-mono text-xs uppercase tracking-widest text-ink-foreground/60" style={{ "--d": "1250ms" } as CSSProperties}>
           <span>Pay on results</span><span>Approved scripts</span><span>Daily reports</span>
@@ -207,7 +207,7 @@ function Why() {
           ))}
           <Reveal delay={400} className="flex flex-col justify-between bg-accent p-8">
             <span className="font-mono text-xs uppercase tracking-widest">Proof, not promises</span>
-            <a href="#contact" className="group mt-10 flex items-center justify-between font-serif text-3xl">See who we've worked with <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:rotate-45" /></a>
+            <a href="#contact" className="group mt-10 flex items-center justify-between font-serif text-3xl">Let's talk about your business <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:rotate-45" /></a>
           </Reveal>
         </div>
       </div>
@@ -381,7 +381,7 @@ function Contact() {
             <label className="hidden" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
             <label className="block text-sm">Name<input name="name" maxLength={120} required className={`${field} mt-2`} placeholder="Your name" /></label>
             <label className="block text-sm">Email<input name="email" maxLength={254} required type="email" className={`${field} mt-2`} placeholder="you@company.com" /></label>
-            <label className="block text-sm">Phone number<input name="phone" type="tel" inputMode="tel" maxLength={20} minLength={7} pattern="[+0-9 ()\-]+" required autoComplete="tel" className={`${field} mt-2`} placeholder="+91 98765 43210" /></label>
+            <label className="block text-sm">Phone number<input name="phone" type="tel" inputMode="tel" maxLength={20} minLength={7} pattern={"[+0-9 \\(\\)\\-]+"} required autoComplete="tel" className={`${field} mt-2`} placeholder="+91 98765 43210" /></label>
             <label className="block text-sm">Company name<input name="company" maxLength={160} required autoComplete="organization" className={`${field} mt-2`} placeholder="Your company" /></label>
             <label className="block text-sm">Message<textarea name="message" maxLength={5000} rows={4} className={`${field} mt-2`} placeholder="Tell us about your business" /></label>
             {(submission.isError || submission.data?.ok === false) && <p role="alert" className="text-sm text-ink-foreground">Your message could not be saved. Please try again or chat with us on WhatsApp.</p>}
@@ -395,16 +395,26 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="bg-ink pt-20 text-ink-foreground">
+    <footer className="bg-ink pt-16 text-ink-foreground sm:pt-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col justify-between gap-10 border-b border-ink-foreground/10 pb-14 md:flex-row">
-          <div><p className="font-serif text-3xl">White Koller</p><p className="mt-2 text-ink-foreground/60">Turning business potential into measurable growth.</p></div>
-          <div className="flex gap-8 text-sm text-ink-foreground/70">
-            {[["Services", "#services"], ["Our approach", "#process"], ["About", "#about"], ["Contact", "#contact"]].map(([l, h]) => <a key={h} href={h} className="hover:text-highlight">{l}</a>)}
+        <div className="grid gap-10 border-b border-ink-foreground/15 pb-12 md:grid-cols-[1.4fr_0.6fr_1fr]">
+          <div><p className="font-serif text-4xl">White Koller<span className="text-highlight">.</span></p><p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-foreground/60">Turning business potential into measurable growth.</p>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-3 rounded-full border border-ink-foreground/20 px-5 py-3 text-sm transition-colors hover:border-highlight hover:text-highlight">Let's connect <ArrowUpRight className="h-4 w-4" /></a>
           </div>
+          <div><p className="mb-5 font-mono text-xs uppercase tracking-widest text-ink-foreground/40">Explore</p><nav aria-label="Footer navigation" className="grid gap-3 text-sm text-ink-foreground/75">
+            {[["Services", "#services"], ["Our approach", "#process"], ["About", "#about"], ["Contact", "#contact"]].map(([l, h]) => <a key={h} href={h} className="w-fit transition-colors hover:text-highlight">{l}</a>)}
+          </nav></div>
+          <div className="min-w-0"><p className="mb-5 font-mono text-xs uppercase tracking-widest text-ink-foreground/40">Get in touch</p><div className="grid gap-3 text-sm text-ink-foreground/75">
+            <a href="mailto:tarakhant@whitekoller.online" className="break-all transition-colors hover:text-highlight">tarakhant@whitekoller.online</a>
+            <a href="mailto:shane@whitekoller.online" className="break-all transition-colors hover:text-highlight">shane@whitekoller.online</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-highlight">+91 96670 43123</a>
+          </div></div>
         </div>
-        <p className="select-none py-6 text-center font-serif text-[18vw] leading-none text-ink-foreground/[0.06]">White Koller</p>
-        <p className="pb-8 text-xs text-ink-foreground/50">Photos from <a href="https://www.pexels.com" className="underline">Pexels</a>. © 2025 White Koller. All rights reserved.</p>
+        <p className="select-none py-8 text-center font-serif text-[16vw] leading-none tracking-tight text-ink-foreground/[0.08]">White Koller</p>
+        <div className="flex flex-col gap-4 border-t border-ink-foreground/10 pb-28 pt-6 text-xs text-ink-foreground/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 White Koller. All rights reserved.</p>
+          <a href="#" className="w-fit transition-colors hover:text-highlight">Back to top ↑</a>
+        </div>
       </div>
     </footer>
   );
