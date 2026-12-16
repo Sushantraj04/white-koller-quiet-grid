@@ -1,0 +1,59 @@
+// Pushes a contact form submission into Zoho CRM as a new Lead, using Zoho's
+// public "Web-to-Lead" endpoint (no API key / OAuth required). This is
+// best-effort: if Zoho is briefly unreachable we log it and move on — the
+// submission is already safely stored in Supabase either way.
+
+const ZOHO_WEB_TO_LEAD_URL = "https://crm.zoho.in/crm/WebToLeadForm";
+
+// Hidden identifiers from the generated Web-to-Lead form — these identify
+// *which* Zoho CRM account/form to deliver the lead to. They are not
+// secrets (Zoho's own public form embeds them in plain HTML), only the
+// `aG9uZXlwb3Q` honeypot field must always stay empty.
+const ZOHO_FORM_FIELDS = {
+  xnQsjsdp: "0d583976fdfe0b8dbb4ef149478d98c2aad7088f05666918e01fc2555105ce9c",
+  zc_gad: "",
+  xmIwtLD:
+    "1f08544d90315176388e1b631b24815d5d6789179a5b461a07cfebb73119e503138d708dbec1b19897de346e029379ce",
+  actionType: "TGVhZHM=",
+  returnURL: "null",
+  aG9uZXlwb3Q: "",
+} as const;
+
+export async function pushLeadToZoho(data: {
+  name: string;
+  email: string;
+  phone: string;
+  company: string;
+  message: string;
+}) {
+  try {
+    const parts = String(data.name).trim().split(/\s+/);
+    const firstName = parts.length > 1 ? parts.slice(0, -1).join(" ") : "";
+    const lastName =
+      parts.length > 1 ? parts[parts.length - 1] : parts[0] || "Website Lead";
+
+    const body = new URLSearchParams({
+      ...ZOHO_FORM_FIELDS,
+      "First Name": firstName,
+      "Last Name": lastName,
+      Company: data.company || "Not provided",
+      Email: data.email,
+      Phone: data.phone || "",
+      Description: data.message || "",
+    });
+
+    const response = await fetch(ZOHO_WEB_TO_LEAD_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+      redirect: "manual",
+    });
+
+    if (!response.ok && response.type !== "opaqueredirect") {
+      console.error("Zoho lead push failed with status:", response.status);
+    }
+  } catch (err) {
+    // Never let a Zoho hiccup break the contact form for the visitor.
+    console.error("Zoho lead push threw an error:", err);
+  }
+}
