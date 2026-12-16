@@ -23,8 +23,20 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: HERO },
     ],
+    links: [{ rel: "canonical", href: "https://whitekoller.online/" }],
   }),
   component: Index,
+});
+
+const ORG_SCHEMA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "White Koller",
+  url: "https://whitekoller.online",
+  description:
+    "Pay-per-meeting appointment setting for B2B and D2C businesses in India.",
+  email: "tarakhant@whitekoller.online",
+  sameAs: [],
 });
 
 const NAV = [["Services", "#services"], ["How it works", "#process"], ["About", "#about"], ["FAQ", "#faq"]] as const;
@@ -423,6 +435,7 @@ function Footer() {
 function Index() {
   return (
     <main className="bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_SCHEMA }} />
       <Header />
       <Hero />
       <Why />
