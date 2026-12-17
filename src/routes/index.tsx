@@ -136,7 +136,7 @@ function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-ink-foreground/10 bg-ink/80 py-3 backdrop-blur-xl" : "py-5"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 text-ink-foreground">
         <a href="#home" className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-ink-foreground font-serif text-lg text-ink">W</span>
+          <img src="/logo-mark.png" alt="White Koller logo" className="h-6 w-auto" />
           <span className="text-lg tracking-tight">White Koller</span>
         </a>
         <nav className="hidden items-center gap-8 lg:flex">
