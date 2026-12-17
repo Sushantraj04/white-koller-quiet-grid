@@ -47,12 +47,18 @@ async function bookAppointment(
   });
 }
 
+type GeminiPart =
+  | { text: string }
+  | { functionCall: { name: string; args: Record<string, unknown> } }
+  | { functionResponse: { name: string; response: { result: string } } };
+type GeminiContent = { role: "user" | "model" | "function"; parts: GeminiPart[] };
+
 export const sendChatMessage = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => sendMessageSchema.parse(data))
   .handler(async ({ data }) => {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) {
-      console.error("ANTHROPIC_API_KEY is not set");
+      console.error("GEMINI_API_KEY is not set");
       return {
         ok: false as const,
         reply:
@@ -60,33 +66,32 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       };
     }
 
-    const messages = [
-      ...data.history.map((m) => ({ role: m.role, content: m.content })),
-      { role: "user" as const, content: data.message },
+    const contents: GeminiContent[] = [
+      ...data.history.map((m) => ({
+        role: (m.role === "assistant" ? "model" : "user") as "user" | "model",
+        parts: [{ text: m.content }],
+      })),
+      { role: "user", parts: [{ text: data.message }] },
     ];
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
     try {
       let reply = "";
       // Allow one round of tool use (booking an appointment) before the final reply.
       for (let i = 0; i < 2; i++) {
-        const res = await fetch("https://api.anthropic.com/v1/messages", {
+        const res = await fetch(url, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": apiKey,
-            "anthropic-version": "2023-06-01",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            model: "claude-haiku-5-5",
-            max_tokens: 512,
-            system: SYSTEM_PROMPT,
-            tools: [BOOK_APPOINTMENT_TOOL],
-            messages,
+            system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents,
+            tools: [{ functionDeclarations: [BOOK_APPOINTMENT_TOOL] }],
           }),
         });
 
         if (!res.ok) {
-          console.error("Anthropic API error:", res.status, await res.text());
+          console.error("Gemini API error:", res.status, await res.text());
           return {
             ok: false as const,
             reply: "Sorry, something went wrong on our end — please try again in a moment.",
@@ -94,25 +99,20 @@ export const sendChatMessage = createServerFn({ method: "POST" })
         }
 
         const json = await res.json();
-        const toolUse = json.content?.find((b: { type: string }) => b.type === "tool_use");
-        const text = json.content
-          ?.filter((b: { type: string }) => b.type === "text")
-          .map((b: { text: string }) => b.text)
+        const parts: GeminiPart[] = json.candidates?.[0]?.content?.parts ?? [];
+        const call = parts.find((p): p is Extract<GeminiPart, { functionCall: unknown }> => "functionCall" in p);
+        const text = parts
+          .filter((p): p is Extract<GeminiPart, { text: string }> => "text" in p)
+          .map((p) => p.text)
           .join("\n");
 
-        if (toolUse && toolUse.name === "book_appointment") {
-          await bookAppointment(data.leadId, toolUse.input ?? {});
-          messages.push({ role: "assistant", content: json.content });
-          messages.push({
-            role: "user",
-            content: [
-              {
-                type: "tool_result",
-                tool_use_id: toolUse.id,
-                content: "Appointment request saved.",
-              },
-            ],
-          } as { role: "user"; content: string });
+        if (call && call.functionCall.name === "book_appointment") {
+          await bookAppointment(data.leadId, call.functionCall.args as { service?: string; preferred_time?: string; notes?: string });
+          contents.push({ role: "model", parts: [{ functionCall: call.functionCall }] });
+          contents.push({
+            role: "function",
+            parts: [{ functionResponse: { name: "book_appointment", response: { result: "Appointment request saved." } } }],
+          });
           continue; // let the model produce its confirmation message
         }
 

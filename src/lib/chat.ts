@@ -45,16 +45,17 @@ Rules:
 - If the visitor wants to book a call/meeting, ask conversationally which service/category they're interested in and their preferred date and time. Once you have both, call the book_appointment tool. After it runs, confirm that the request was received and a team member will confirm the exact slot — never claim the meeting itself is confirmed.
 - Never ask again for the visitor's name, email, or phone — you already have those from the pre-chat form.`;
 
+// Gemini function-calling declaration — https://ai.google.dev/gemini-api/docs/function-calling
 export const BOOK_APPOINTMENT_TOOL = {
   name: "book_appointment",
   description:
     "Record an appointment request once the visitor has given both the service/category they're interested in and a preferred date/time.",
-  input_schema: {
-    type: "object" as const,
+  parameters: {
+    type: "OBJECT" as const,
     properties: {
-      service: { type: "string", description: "Service or category the visitor is interested in" },
-      preferred_time: { type: "string", description: "The visitor's preferred date/time, in their own words" },
-      notes: { type: "string", description: "Any other relevant detail the visitor mentioned" },
+      service: { type: "STRING" as const, description: "Service or category the visitor is interested in" },
+      preferred_time: { type: "STRING" as const, description: "The visitor's preferred date/time, in their own words" },
+      notes: { type: "STRING" as const, description: "Any other relevant detail the visitor mentioned" },
     },
     required: ["service", "preferred_time"],
   },
