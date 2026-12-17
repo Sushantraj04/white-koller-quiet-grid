@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Plus, Users, MessageSquare, CalendarCheck, Repeat, Target, Menu, X, Mail, Clock } from "lucide-react";
 import { Reveal, useInView } from "@/components/site/Reveal";
+import { ChatWidget } from "@/components/site/ChatWidget";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { submitContact } from "@/lib/contact.functions";
@@ -445,10 +446,7 @@ function Index() {
       <Faq />
       <Contact />
       <Footer />
-      <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp — quick call" className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-ink/10 bg-highlight px-5 py-4 text-ink shadow-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-        <MessageSquare aria-hidden="true" className="h-6 w-6 shrink-0" />
-        <span className="text-left"><span className="block text-sm font-semibold">Let's talk</span><span className="block text-xs">WhatsApp · Quick call</span></span>
-      </a>
+      <ChatWidget />
     </main>
   );
 }
