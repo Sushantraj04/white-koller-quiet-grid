@@ -10,10 +10,10 @@ const ZOHO_WEB_TO_LEAD_URL = "https://crm.zoho.in/crm/WebToLeadForm";
 // secrets (Zoho's own public form embeds them in plain HTML), only the
 // `aG9uZXlwb3Q` honeypot field must always stay empty.
 const ZOHO_FORM_FIELDS = {
-  xnQsjsdp: "0d583976fdfe0b8dbb4ef149478d98c2aad7088f05666918e01fc2555105ce9c",
+  xnQsjsdp: "b68e5e22ad4ef4e5e26725b2b48185f02084818af1cc89eb48691d21c40c7f1b",
   zc_gad: "",
   xmIwtLD:
-    "1f08544d90315176388e1b631b24815d5d6789179a5b461a07cfebb73119e503138d708dbec1b19897de346e029379ce",
+    "62bed59fe7eebc5c2f9289c5fb49a13b737d7d83061b34da66c6c9d1890db7d4e6ee3d9bfed71319af6665ff0372b0ae",
   actionType: "TGVhZHM=",
   returnURL: "null",
   aG9uZXlwb3Q: "",
@@ -38,7 +38,7 @@ export async function pushLeadToZoho(data: {
       "Last Name": lastName,
       Company: data.company || "Not provided",
       Email: data.email,
-      Phone: data.phone || "",
+      Mobile: data.phone || "",
       Description: data.message || "",
     });
 
