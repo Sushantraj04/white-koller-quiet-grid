@@ -90,6 +90,12 @@ export const sendChatMessage = createServerFn({ method: "POST" })
             system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
             contents,
             tools: [{ functionDeclarations: [BOOK_APPOINTMENT_TOOL] }],
+            generationConfig: {
+              maxOutputTokens: 300,
+              // Keep replies fast — this is a short, conversational enquiry
+              // chat, not a task needing deep multi-step reasoning.
+              thinkingConfig: { thinkingLevel: "MINIMAL", thinkingBudget: 0 },
+            },
           }),
         });
 
