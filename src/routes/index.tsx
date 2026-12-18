@@ -424,7 +424,7 @@ function Footer() {
           <div className="min-w-0"><p className="mb-5 font-mono text-xs uppercase tracking-widest text-ink-foreground/40">Get in touch</p><div className="grid gap-3 text-sm text-ink-foreground/75">
             <a href="mailto:tarakhant@whitekoller.online" className="break-all transition-colors hover:text-highlight">tarakhant@whitekoller.online</a>
             <a href="mailto:shane@whitekoller.online" className="break-all transition-colors hover:text-highlight">shane@whitekoller.online</a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-highlight">+91 96670 43123</a>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="w-fit transition-colors hover:text-highlight">+91 99111 99032</a>
           </div></div>
         </div>
         <p className="select-none py-8 text-center font-serif text-[16vw] leading-none tracking-tight text-ink-foreground/[0.08]">White Koller</p>
