@@ -11,14 +11,15 @@ export const submitChatLead = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.trap) return { ok: false as const };
     const { supabase } = await import("@/integrations/supabase/client");
-    const { data: row, error } = await supabase
+    // Generate the id ourselves so we never need to read the row back —
+    // the public key only has INSERT permission on this table, no SELECT.
+    const leadId = crypto.randomUUID();
+    const { error } = await supabase
       .from("chat_leads")
-      .insert({ name: data.name, email: data.email, phone: data.phone })
-      .select("id")
-      .single();
+      .insert({ id: leadId, name: data.name, email: data.email, phone: data.phone });
 
-    if (error || !row) {
-      console.error("Chat lead could not be saved:", error?.code);
+    if (error) {
+      console.error("Chat lead could not be saved:", error.code);
       return { ok: false as const };
     }
 
@@ -31,7 +32,7 @@ export const submitChatLead = createServerFn({ method: "POST" })
       message: "Started a conversation with the website chat assistant.",
     });
 
-    return { ok: true as const, leadId: row.id as string };
+    return { ok: true as const, leadId };
   });
 
 async function bookAppointment(
