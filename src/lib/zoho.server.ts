@@ -49,7 +49,7 @@ export async function pushLeadToZoho(data: {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body,
       redirect: "manual",
-      signal: AbortSignal.timeout(3000),
+      signal: AbortSignal.timeout(1500),
     });
 
     if (!response.ok && response.type !== "opaqueredirect") {
