@@ -15,10 +15,11 @@ const CTA = "https://images.pexels.com/photos/3182746/pexels-photo-3182746.jpeg?
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "White Koller | Turning business potential into measurable growth" },
-      { name: "description", content: "Appointment booking for B2B and D2C businesses in India. Pay only for meetings that actually happen." },
-      { property: "og:title", content: "White Koller | Appointment setting that fills your calendar" },
-      { property: "og:description", content: "We call your prospects and book meetings with the genuinely interested ones. Pay per meeting." },
+      { title: "White Koller | Lead Generation & Appointment Setting Agency India" },
+      { name: "description", content: "White Koller helps B2B and D2C businesses in India generate qualified leads, reach decision-makers and book sales appointments. Pay per meeting that happens." },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: "White Koller | Lead Generation & Appointment Setting in India" },
+      { property: "og:description", content: "Get qualified B2B and D2C leads and sales appointments in India with White Koller. Personalized outreach, lead qualification and pay-per-meeting campaigns." },
       { property: "og:type", content: "website" },
       { property: "og:image", content: HERO },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,13 +36,38 @@ export const Route = createFileRoute("/")({
 
 const ORG_SCHEMA = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "White Koller",
-  url: "https://whitekoller.online",
-  description:
-    "Pay-per-meeting appointment setting for B2B and D2C businesses in India.",
-  email: "tarakhant@whitekoller.online",
-  sameAs: [],
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://whitekoller.online/#organization",
+      name: "White Koller",
+      alternateName: ["WhiteKoller", "White Koller India"],
+      url: "https://whitekoller.online/",
+      description: "White Koller provides B2B and D2C lead generation, qualified prospect outreach and appointment setting services for businesses in India.",
+      email: ["tarakhant@whitekoller.online", "shane@whitekoller.online"],
+      telephone: "+919911199032",
+      areaServed: { "@type": "Country", name: "India" },
+      knowsAbout: ["B2B lead generation", "D2C lead generation", "appointment setting", "lead qualification", "sales prospecting", "cold calling", "business development"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://whitekoller.online/#website",
+      url: "https://whitekoller.online/",
+      name: "White Koller",
+      alternateName: "WhiteKoller",
+      publisher: { "@id": "https://whitekoller.online/#organization" },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "Service",
+      name: "B2B and D2C Lead Generation and Appointment Setting",
+      serviceType: ["B2B lead generation", "D2C lead generation", "Appointment setting", "Lead qualification"],
+      provider: { "@id": "https://whitekoller.online/#organization" },
+      areaServed: { "@type": "Country", name: "India" },
+      url: "https://whitekoller.online/#services",
+      description: "Prospect research, personalized outreach, lead qualification and pay-per-meeting appointment setting for businesses in India."
+    }
+  ]
 });
 
 const NAV = [["Services", "#services"], ["How it works", "#process"], ["About", "#about"], ["FAQ", "#faq"]] as const;
@@ -177,7 +203,7 @@ function Hero() {
         ))}
       </div>
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40">
-        <div className="rise" style={{ "--d": "200ms" } as CSSProperties}><Eyebrow dark>Pay per meeting · B2B &amp; D2C · India</Eyebrow></div>
+        <div className="rise" style={{ "--d": "200ms" } as CSSProperties}><Eyebrow dark>B2B Lead Generation · Appointment Setting · India</Eyebrow></div>
         <h1 className="mt-6 max-w-4xl font-serif text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.5rem]">
           {words.map((w, i) => (
             <span key={w} className="rise mr-[0.25em] inline-block" style={{ "--d": `${350 + i * 90}ms` } as CSSProperties}>{w}</span>
@@ -185,7 +211,7 @@ function Hero() {
           <span className="rise inline-block italic text-highlight" style={{ "--d": "750ms" } as CSSProperties}>Measurable Growth.</span>
         </h1>
         <p className="rise mt-6 max-w-xl text-base leading-relaxed text-ink-foreground/75 sm:text-lg" style={{ "--d": "950ms" } as CSSProperties}>
-          Appointment booking for B2B and D2C businesses in India. We call your prospects and book meetings with the ones who are genuinely interested, and you pay for each meeting that actually happens.
+          White Koller is a lead generation and appointment setting agency in India helping B2B and D2C businesses connect with qualified prospects. We research potential customers, reach decision-makers, qualify leads and book sales meetings. With our pay-per-meeting model, you pay for appointments that actually happen.
         </p>
         <div className="rise mt-9 flex flex-wrap gap-3" style={{ "--d": "1100ms" } as CSSProperties}>
           <CtaButton href="#contact" variant="light">Start now</CtaButton>
@@ -316,7 +342,7 @@ function About() {
           </div>
         </Reveal>
         <div>
-          <SectionHead eyebrow="About" title="Built for businesses that want" italic="real conversations." sub="White Koller provides performance-based lead generation for B2B and D2C businesses in India. Our agents start with questions, not a pitch, so the leads you receive come from real conversations." />
+          <SectionHead eyebrow="About" title="Built for businesses that want" italic="real conversations." sub="White Koller is an India-focused B2B and D2C lead generation company. We help businesses with prospect research, targeted outreach, lead qualification, appointment setting and sales meeting bookings. Our agents start with questions, not a generic pitch, so every lead begins with a real conversation." />
           <div className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border">
             {[["Per meeting", "pay on results"], ["B2B & D2C", "businesses we serve"], ["Questions", "before any pitch"]].map(([a, b], i) => (
               <Reveal key={a} delay={300 + i * 120} className="bg-card p-5">
