@@ -74,14 +74,12 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={() => setStage("lead")}
-        aria-label="Chat with White Koller"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full border border-ink/10 bg-highlight px-5 py-4 text-ink shadow-xl transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        aria-label="Open chat with White Koller"
+        title="Chat with us"
+        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full border border-ink/10 bg-highlight text-ink shadow-lg shadow-ink/20 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
       >
-        <MessageSquare aria-hidden="true" className="h-6 w-6 shrink-0" />
-        <span className="text-left">
-          <span className="block text-sm font-semibold">Chat with us</span>
-          <span className="block text-xs">Ask a question or book a call</span>
-        </span>
+        <MessageSquare aria-hidden="true" className="h-6 w-6" strokeWidth={1.9} />
+        <span aria-hidden="true" className="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-highlight bg-emerald-600" />
       </button>
     );
   }
