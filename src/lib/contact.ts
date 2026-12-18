@@ -9,4 +9,4 @@ export const contactSchema = z.object({
   trap: z.string().max(200).default(""),
 });
 
-export const WHATSAPP_URL = `https://wa.me/919667043123?text=${encodeURIComponent("Hi White Koller, I'd like to discuss your services and arrange a quick call.")}`;
+export const WHATSAPP_URL = `https://wa.me/919911199032?text=${encodeURIComponent("Hi White Koller, I'd like to discuss your services and arrange a quick call.")}`;
