@@ -42,11 +42,14 @@ export async function pushLeadToZoho(data: {
       Description: data.message || "",
     });
 
+    // Keep the visitor-facing form responsive if Zoho is slow or temporarily unavailable.
+    // The lead is already safely stored in Supabase before this best-effort CRM sync runs.
     const response = await fetch(ZOHO_WEB_TO_LEAD_URL, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body,
       redirect: "manual",
+      signal: AbortSignal.timeout(3000),
     });
 
     if (!response.ok && response.type !== "opaqueredirect") {
@@ -54,6 +57,10 @@ export async function pushLeadToZoho(data: {
     }
   } catch (err) {
     // Never let a Zoho hiccup break the contact form for the visitor.
-    console.error("Zoho lead push threw an error:", err);
+    if (err instanceof Error && err.name === "TimeoutError") {
+      console.warn("Zoho lead push timed out; the submission remains saved in Supabase.");
+    } else {
+      console.error("Zoho lead push threw an error:", err);
+    }
   }
 }
