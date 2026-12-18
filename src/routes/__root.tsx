@@ -82,13 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "White Koller | Appointment setting for B2B & D2C" },
-      { name: "description", content: "Pay-per-meeting appointment setting for B2B and D2C businesses in India." },
-      { name: "author", content: "Lovable" },
+      { name: "description", content: "White Koller provides B2B and D2C lead generation, qualified prospect outreach and appointment setting services in India." },
+      { name: "author", content: "White Koller" },
       { property: "og:title", content: "White Koller" },
       { property: "og:description", content: "Pay-per-meeting appointment setting for B2B and D2C businesses in India." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      
     ],
     links: [
       {
