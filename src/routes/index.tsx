@@ -24,7 +24,11 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: HERO },
     ],
-    links: [{ rel: "canonical", href: "https://whitekoller.online/" }],
+    links: [
+      { rel: "canonical", href: "https://whitekoller.online/" },
+      { rel: "preconnect", href: "https://images.pexels.com" },
+      { rel: "preload", as: "image", href: HERO },
+    ],
   }),
   component: Index,
 });
@@ -165,7 +169,7 @@ function Hero() {
   const words = ["Turning", "Business", "Potential", "Into"];
   return (
     <section id="home" className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-ink-foreground">
-      <img src={HERO} alt="Sales team reviewing their pipeline together" fetchPriority="high" className="kenburns absolute inset-0 h-full w-full object-cover" />
+      <img src={HERO} alt="Sales team reviewing their pipeline together" fetchPriority="high" decoding="async" className="kenburns absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/75 to-ink/40" />
       <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl justify-between px-6">
         {Array.from({ length: 7 }).map((_, i) => (
@@ -305,7 +309,7 @@ function About() {
     <section id="about" className="scroll-mt-20 pb-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
         <Reveal className="relative overflow-hidden rounded-2xl">
-          <img src={ABOUT} alt="White Koller agent on a prospect call" loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] hover:scale-105" />
+          <img src={ABOUT} alt="White Koller agent on a prospect call" loading="lazy" decoding="async" fetchPriority="low" className="aspect-[4/5] w-full object-cover transition-transform duration-[1500ms] hover:scale-105" />
           <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-ink-foreground/20 bg-ink/70 p-5 text-ink-foreground backdrop-blur-md">
             <p className="font-mono text-xs uppercase tracking-widest text-highlight">Our approach</p>
             <p className="mt-2 font-serif text-2xl">Questions first. Pitch later.</p>
@@ -362,7 +366,7 @@ function Contact() {
     <section id="contact" className="scroll-mt-20 px-4 pb-28 sm:px-6">
       <div className="relative mx-auto grid max-w-7xl overflow-hidden rounded-3xl bg-ink text-ink-foreground lg:grid-cols-2">
         <div className="relative min-h-80">
-          <img src={CTA} alt="Team celebrating a booked meeting" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+          <img src={CTA} alt="Team celebrating a booked meeting" loading="lazy" decoding="async" fetchPriority="low" className="absolute inset-0 h-full w-full object-cover opacity-50" />
           <div className="absolute inset-0 bg-linear-to-t from-ink to-transparent" />
           <div className="relative flex h-full flex-col justify-end p-8 sm:p-12">
             <Reveal><Eyebrow dark>Contact us</Eyebrow></Reveal>
